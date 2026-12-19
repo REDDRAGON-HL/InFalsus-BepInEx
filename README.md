@@ -7,7 +7,6 @@ IL2CPP metadata v108。不是 BepInEx 官方发布。
 - 上游分支 / 提交：`master` @ `dbc82f05b8ea34833de5b6a723eb60dd8398e0b1`（对应官方 bleeding edge `6.0.0-be.793`）
 - 构建号：`6.0.0-be.999`
 - 许可：LGPL-2.1（见 `LICENSE`；上游版权归 BepInEx Team 等原作者）
-- 改动补丁：`108-changes.diff`
 
 ## 改了什么
 
