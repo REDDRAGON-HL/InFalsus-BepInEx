@@ -75,9 +75,9 @@ Unsupported metadata version found! We support 23-106, got 108
 
 ## 发布包
 
-`BepInEx-6.0.0-be.999-v108-win-x64.zip`（Release 资产，不提交进 git）。
+`BepInEx-6.0.0-be.999-v108-win-x64.zip`
 
-解压到游戏根目录（与 `infalsus.exe` 同层）覆盖即可。详细安装说明见压缩包内 `README-v108.txt`：
+解压到游戏根目录（与 `infalsus.exe` 同层）覆盖即可:
 
 - 先关游戏；
 - 首次启动会用约 30 秒生成 interop（日志：`Using actual IL2CPP Metadata version 108`）；
