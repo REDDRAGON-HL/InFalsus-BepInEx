@@ -28,7 +28,8 @@ This build upgrades the related dependencies to versions that support v108:
 
 ## Detailed changes
 
-Relative to upstream `master` @ `dbc82f0`, only 2 source files were changed (see `108-changes.diff`); the rest are build dependency replacements.
+Three files differ from upstream `master` @ `dbc82f0` (see `108-changes.diff`). The remaining changes are build dependency replacements.
+For Release builds, `Directory.Build.props` maps the source root to `/_/` and disables Source Link. Stack traces retain file names and line numbers without exposing local build paths.
 
 ### 1. Dependency version bump
 

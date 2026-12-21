@@ -1,3 +1,16 @@
+diff --git a/Directory.Build.props b/Directory.Build.props
+index 70bf814..97aa217 100644
+--- a/Directory.Build.props
++++ b/Directory.Build.props
+@@ -18,6 +18,8 @@
+         <PackageIcon>logo.png</PackageIcon>
+     </PropertyGroup>
+     <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
++        <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
++        <EnableSourceLink>false</EnableSourceLink>
+         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+     </PropertyGroup>
+     <ItemGroup>
 diff --git a/Runtimes/Unity/BepInEx.Unity.IL2CPP/BepInEx.Unity.IL2CPP.csproj b/Runtimes/Unity/BepInEx.Unity.IL2CPP/BepInEx.Unity.IL2CPP.csproj
 index 1fcd6e4..e195263 100644
 --- a/Runtimes/Unity/BepInEx.Unity.IL2CPP/BepInEx.Unity.IL2CPP.csproj

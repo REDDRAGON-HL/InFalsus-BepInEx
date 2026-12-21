@@ -28,7 +28,8 @@ Unsupported metadata version found! We support 23-106, got 108
 
 ## 详细改动
 
-相对上游 `master` @ `dbc82f0`，源码只改了 2 个文件（见 `108-changes.diff`），其余是构建依赖替换。
+相对上游 `master` @ `dbc82f0`，共改动 3 个文件（见 `108-changes.diff`），其余是构建依赖替换。
+`Directory.Build.props` 在 Release 构建中将源码根目录映射为 `/_/` 并关闭 Source Link，保留异常堆栈中的文件名和行号，不写入构建机的本地路径。
 
 ### 1. 依赖版本升级
 

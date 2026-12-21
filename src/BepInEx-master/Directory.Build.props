@@ -18,6 +18,8 @@
         <PackageIcon>logo.png</PackageIcon>
     </PropertyGroup>
     <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+        <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+        <EnableSourceLink>false</EnableSourceLink>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     </PropertyGroup>
     <ItemGroup>
