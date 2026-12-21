@@ -7,6 +7,7 @@ IL2CPP metadata v108。不是 BepInEx 官方发布。
 - 上游分支 / 提交：`master` @ `dbc82f05b8ea34833de5b6a723eb60dd8398e0b1`（对应官方 bleeding edge `6.0.0-be.793`）
 - 构建号：`6.0.0-be.999`
 - 许可：LGPL-2.1（见 `LICENSE`；上游版权归 BepInEx Team 等原作者）
+- 改动补丁：`108-changes.diff`
 
 ## 改了什么
 
@@ -25,13 +26,62 @@ Unsupported metadata version found! We support 23-106, got 108
 | `Cpp2IL.Core` / `LibCpp2IL`                              | 2022.1.0-development.1452 | **2022.1.0-pre-release.22**（Cpp2IL nightly run 46156842681）        |
 | `AssetRipper.CIL`                                        | 1.2.2.0                   | **1.3.2.0**（来自同一 nightly Cpp2IL 包；新 Cpp2IL.Core 的引用要求） |
 
+## 详细改动
+
+相对上游 `master` @ `dbc82f0`，源码只改了 2 个文件（见 `108-changes.diff`），其余是构建依赖替换。
+
+### 1. 依赖版本升级
+
+文件：`src/BepInEx-master/Runtimes/Unity/BepInEx.Unity.IL2CPP/BepInEx.Unity.IL2CPP.csproj`
+
+| 包                             | 改前    | 改后            |
+| ------------------------------ | ------- | --------------- |
+| `Il2CppInterop.Generator`      | `1.5.3` | `1.6.0-ci.1191` |
+| `Il2CppInterop.HarmonySupport` | `1.5.3` | `1.6.0-ci.1191` |
+| `Il2CppInterop.Runtime`        | `1.5.3` | `1.6.0-ci.1191` |
+
+- `Il2CppInterop.ReferenceLibs` 保持 `1.0.0`；`HarmonyX 2.10.2`、`Iced 1.21.0`、`MonoMod.RuntimeDetour 22.7.31.1` 等未变。
+- `Samboy063.Cpp2IL.Core` 的 csproj 版本号保持 `2022.1.0-development.1452`；实际编译前用 Cpp2IL nightly 22 的 DLL 覆盖 NuGet 缓存。
+- 原因：`1.5.3` 配套的 Cpp2IL `2022.1.0-development.1452` 只支持 IL2CPP metadata `23-106`，
+  遇到 108 会在启动时直接报 `Unsupported metadata version found! We support 23-106, got 108`；
+  1.6.0-ci.1191 配套的 Cpp2IL 22 支持到 108。
+
+### 2. 源码适配（Il2CppInterop 1.6.0 API 变化）
+
+文件：`src/BepInEx-master/Runtimes/Unity/BepInEx.Unity.IL2CPP/Il2CppInteropManager.cs`（`Initialize()` 内，第 246 行）
+
+```diff
+-                                UnityVersion = new Version(unityVersion.Major, unityVersion.Minor, unityVersion.Build),
++                                UnityVersion = unityVersion,
+```
+
+- 1.6.0 的 `RuntimeConfiguration.UnityVersion` 类型是 `AssetRipper.Primitives.UnityVersion`
+  （`System.Version` 不再有隐式转换，原写法编译报 `CS0029`）。
+- `UnityInfo.Version` 本身就是 `AssetRipper.Primitives.UnityVersion`，直接赋值即可。
+
+### 3. 编译期二进制依赖替换
+
+| 文件                  | 原版本                      | 替换为                    | 来源                                                                   |
+| --------------------- | --------------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| `Cpp2IL.Core.dll`     | `2022.1.0-development.1452` | `2022.1.0-pre-release.22` | Cpp2IL nightly run 46156842681（`Cpp2IL-Netframework472-Windows.zip`） |
+| `LibCpp2IL.dll`       | `2022.1.0-development.1452` | `2022.1.0-pre-release.22` | 同上                                                                   |
+| `AssetRipper.CIL.dll` | `1.2.2.0`                   | `1.3.2.0`                 | 同上（新 `Cpp2IL.Core` 的引用要求）                                    |
+
+### 4. 发布包相对官方 `6.0.0-be.793` 的差异
+
+- `BepInEx/core/`：换入本构建的 `BepInEx.Unity.IL2CPP.dll`、`Il2CppInterop.* 1.6.0-ci.1191`、
+  `Cpp2IL.Core.dll` / `LibCpp2IL.dll`（pre-release.22）、`AssetRipper.CIL.dll`（1.3.2.0）；
+  - 加入 `TerraFX.Interop.Windows.dll`（`Il2CppInterop.Runtime 1.6.0` 引用了它）
+- 另带 `BepInEx/unity-libs/6000.6.12.zip`（首次生成 interop 不需要联网下载 Unity 基础库）
+- `dotnet/`、`winhttp.dll`、`doorstop_config.ini`、`.doorstop_version`、`changelog.txt` 原样取自官方 bleeding edge be.793 包
+
 ## 源码树
 
 `src/BepInEx-master/` = 上游 `master` @ `dbc82f0` 的源码，加上上面的改动。
 
 ## 构建
 
-需要 .NET SDK（`dotnet` 8.0.x，能跑 `dotnet run` / `dotnet build`）。
+需要 .NET SDK（`dotnet` 8.0.x）
 
 1. **下载 Cpp2IL nightly 22**：
 

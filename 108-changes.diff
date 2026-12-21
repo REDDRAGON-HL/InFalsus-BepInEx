@@ -1,0 +1,31 @@
+diff --git a/Runtimes/Unity/BepInEx.Unity.IL2CPP/BepInEx.Unity.IL2CPP.csproj b/Runtimes/Unity/BepInEx.Unity.IL2CPP/BepInEx.Unity.IL2CPP.csproj
+index 1fcd6e4..e195263 100644
+--- a/Runtimes/Unity/BepInEx.Unity.IL2CPP/BepInEx.Unity.IL2CPP.csproj
++++ b/Runtimes/Unity/BepInEx.Unity.IL2CPP/BepInEx.Unity.IL2CPP.csproj
+@@ -15,10 +15,10 @@
+     <ItemGroup>
+         <PackageReference Include="HarmonyX" Version="2.10.2" />
+         <PackageReference Include="Iced" Version="1.21.0" />
+-        <PackageReference Include="Il2CppInterop.Generator" Version="1.5.3" />
+-        <PackageReference Include="Il2CppInterop.HarmonySupport" Version="1.5.3" />
++        <PackageReference Include="Il2CppInterop.Generator" Version="1.6.0-ci.1191" />
++        <PackageReference Include="Il2CppInterop.HarmonySupport" Version="1.6.0-ci.1191" />
+         <PackageReference Include="Il2CppInterop.ReferenceLibs" Version="1.0.0" IncludeAssets="compile" PrivateAssets="all" />
+-        <PackageReference Include="Il2CppInterop.Runtime" Version="1.5.3" />
++        <PackageReference Include="Il2CppInterop.Runtime" Version="1.6.0-ci.1191" />
+         <PackageReference Include="Microsoft.Extensions.Logging" Version="6.0.0" IncludeAssets="compile" PrivateAssets="all" />
+         <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="6.0.1" IncludeAssets="compile" PrivateAssets="all" />
+         <PackageReference Include="MonoMod.RuntimeDetour" Version="22.7.31.1" />
+diff --git a/Runtimes/Unity/BepInEx.Unity.IL2CPP/Il2CppInteropManager.cs b/Runtimes/Unity/BepInEx.Unity.IL2CPP/Il2CppInteropManager.cs
+index fe9de89..e706ab6 100644
+--- a/Runtimes/Unity/BepInEx.Unity.IL2CPP/Il2CppInteropManager.cs
++++ b/Runtimes/Unity/BepInEx.Unity.IL2CPP/Il2CppInteropManager.cs
+@@ -243,7 +243,7 @@ internal static partial class Il2CppInteropManager
+         var unityVersion = UnityInfo.Version;
+         Il2CppInteropRuntime.Create(new RuntimeConfiguration
+                             {
+-                                UnityVersion = new Version(unityVersion.Major, unityVersion.Minor, unityVersion.Build),
++                                UnityVersion = unityVersion,
+                                 DetourProvider = new Il2CppInteropDetourProvider()
+                             })
+                             .AddLogger(interopLogger)
